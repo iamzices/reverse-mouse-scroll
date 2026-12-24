@@ -1,8 +1,6 @@
-<img src="icon.png" width="96" alt="">
+<h1 align="center"><img src="wordmark.png" width="640" alt="Reverse Mouse Scroll"></h1>
 
-# Reverse Mouse Scroll
-
-A Mac app that makes your mouse and trackpad scroll in opposite directions. macOS only lets you pick one direction for both.
+<p align="center">A Mac app to set a different scroll direction for mouse and trackpad. Reverse mouse scroll direction and turn off natural scrolling for the mouse only.</p>
 
 ## Install
 
@@ -23,11 +21,27 @@ Click the mouse icon in the menu bar.
 
 ## Build from source
 
-```sh
-git clone https://github.com/iamzices/reverse-mouse-scroll.git
-cd reverse-mouse-scroll
-mkdir -p App/Contents/MacOS
-swiftc -O Sources/*.swift -o App/Contents/MacOS/ReverseMouseScroll
-ditto --norsrc App "/Applications/Reverse Mouse Scroll.app"
-codesign --force --sign - "/Applications/Reverse Mouse Scroll.app"
-```
+Requires the Xcode Command Line Tools, which you can install with `xcode-select --install`.
+
+1. Download the code.
+
+   ```sh
+   git clone https://github.com/iamzices/reverse-mouse-scroll.git
+   cd reverse-mouse-scroll
+   ```
+
+2. Compile the app.
+
+   ```sh
+   mkdir -p App/Contents/MacOS
+   swiftc -O Sources/*.swift -o App/Contents/MacOS/ReverseMouseScroll
+   ```
+
+3. Copy the app to your Applications folder and sign it so macOS can run it.
+
+   ```sh
+   ditto --norsrc App "/Applications/Reverse Mouse Scroll.app"
+   codesign --force --sign - "/Applications/Reverse Mouse Scroll.app"
+   ```
+
+4. Open **Reverse Mouse Scroll**, then go to System Settings › Privacy & Security › Accessibility and turn it on.
